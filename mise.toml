@@ -1,0 +1,33 @@
+[settings]
+idiomatic_version_file_enable_tools = ["go"]
+
+[tools]
+golangci-lint = "2.16.0"
+
+[tasks.fmt]
+description = "Check Go formatting"
+run = 'test -z "$(gofmt -l .)"'
+
+[tasks.vet]
+description = "Run go vet"
+run = "go vet ./..."
+
+[tasks.lint]
+description = "Run golangci-lint"
+run = "golangci-lint run"
+
+[tasks.mod-verify]
+description = "Verify Go module dependencies"
+run = "go mod verify"
+
+[tasks.test]
+description = "Run tests with race detector and coverage"
+run = "go test -race -covermode=atomic -cover ./..."
+
+[tasks.build]
+description = "Build all packages"
+run = "go build ./..."
+
+[tasks.check]
+description = "Run all CI checks"
+depends = ["fmt", "vet", "lint", "mod-verify", "test", "build"]
